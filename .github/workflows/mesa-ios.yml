@@ -19,13 +19,13 @@ on:
 jobs:
   build:
     # Intel runners: macos-14 (arm64) jobs went unacquired for hours (Oct 2026); any Xcode cross-builds this.
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Deps
         run: |
-          brew install meson ninja bison pkg-config || true
+          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_UPGRADE=1 brew install bison pkg-config
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install -q mako pyyaml packaging setuptools meson
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
